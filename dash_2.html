@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бегущие строки — 576x192</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Контейнер строго под разрешение 576x192 */
+        .screen-container {
+            width: 576px;
+            height: 192px;
+            background-color: #000000;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            box-sizing: border-box;
+            padding: 6px 0;
+        }
+
+        /* Обертка для одной бегущей строки */
+        .marquee-row {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Трек, который анимируется */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+        }
+
+        /* Контент внутри трека (дублируется для бесшовности) */
+        .marquee-content {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .item {
+            padding: 0 18px;
+        }
+
+        .dot {
+            opacity: 0.6;
+        }
+
+        /* СТРОКА 1: Ноутбуки, Компьютеры (белый неон, влево) */
+        .row-1 .marquee-track {
+            animation: scroll-left 10s linear infinite;
+        }
+        .row-1 .marquee-content {
+            font-size: 40px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        /* СТРОКА 2: Игровые, Офисные, Под любой бюджет (зеленый неон, вправо) */
+        .row-2 .marquee-track {
+            animation: scroll-right 14s linear infinite;
+        }
+        .row-2 .marquee-content {
+            font-size: 36px;
+            color: #ffffff;
+            text-shadow:
+                0 0 2px #ffffff,
+                0 0 7px #30d158,
+                0 0 16px #30d158;
+        }
+
+        /* СТРОКА 3: Адрес (голубой/синий неон, влево) */
+        .row-3 .marquee-track {
+            animation: scroll-left 9s linear infinite;
+        }
+        .row-3 .marquee-content {
+            font-size: 34px;
+            color: #ffffff;
+            text-shadow:
+                0 0 2px #ffffff,
+                0 0 7px #0a84ff,
+                0 0 16px #0a84ff;
+        }
+
+        /* Анимации бесшовной прокрутки */
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            0% {
+                transform: translateX(-50%);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-container">
+        <!-- СТРОКА 1 -->
+        <div class="marquee-row row-1">
+            <div class="marquee-track">
+                <div class="marquee-content">
+                    <span class="item">Ноутбуки</span><span class="dot">•</span>
+                    <span class="item">Компьютеры</span><span class="dot">•</span>
+                </div>
+                <div class="marquee-content" aria-hidden="true">
+                    <span class="item">Ноутбуки</span><span class="dot">•</span>
+                    <span class="item">Компьютеры</span><span class="dot">•</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРОКА 2 -->
+        <div class="marquee-row row-2">
+            <div class="marquee-track">
+                <div class="marquee-content">
+                    <span class="item">Игровые</span><span class="dot">•</span>
+                    <span class="item">Офисные</span><span class="dot">•</span>
+                    <span class="item">Под любой бюджет</span><span class="dot">•</span>
+                </div>
+                <div class="marquee-content" aria-hidden="true">
+                    <span class="item">Игровые</span><span class="dot">•</span>
+                    <span class="item">Офисные</span><span class="dot">•</span>
+                    <span class="item">Под любой бюджет</span><span class="dot">•</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРОКА 3 -->
+        <div class="marquee-row row-3">
+            <div class="marquee-track">
+                <div class="marquee-content">
+                    <span class="item">ул. Курчатова 3</span><span class="dot">•</span>
+                    <span class="item">ул. Курчатова 3</span><span class="dot">•</span>
+                </div>
+                <div class="marquee-content" aria-hidden="true">
+                    <span class="item">ул. Курчатова 3</span><span class="dot">•</span>
+                    <span class="item">ул. Курчатова 3</span><span class="dot">•</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
